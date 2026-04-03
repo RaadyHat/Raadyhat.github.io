@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>char, unsa mani?</title>
+
+<!-- Handwritten font -->
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a;
+    overflow: hidden;
+}
+
+/* HEART BUTTON */
+.heart {
+    font-size: 32px;
+    cursor: pointer;
+    color: #60a5fa;
+    animation: pulse 1.5s infinite;
+    z-index: 10;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* LETTER (REAL PAPER LOOK) */
+.letter {
+    position: absolute;
+    width: 85%;
+    max-width: 380px;
+    padding: 25px;
+    
+    /* PAPER COLOR + TEXTURE */
+    background: linear-gradient(180deg, #fdfcf7, #f3efe6);
+    
+    color: #1e293b;
+    border-radius: 6px;
+
+    /* PAPER SHADOW */
+    box-shadow: 
+        0 12px 25px rgba(0,0,0,0.35),
+        inset 0 0 5px rgba(0,0,0,0.05);
+
+    /* slight tilt like real paper */
+    transform: translateY(20px) rotate(-2deg);
+
+    opacity: 0;
+    transition: 0.5s ease;
+
+    line-height: 1.8;
+    z-index: 5;
+
+    font-family: 'Patrick Hand', cursive;
+}
+
+/* OPEN STATE */
+.letter.open {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+}
+
+/* HEADER */
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+/* TYPING */
+#text {
+    border-right: 2px solid #3b82f6;
+    padding-right: 3px;
+}
+
+/* FLOATING DOTS */
+.dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #60a5fa;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 10s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body bgcolor=blue>
+
+<div class="heart" onclick="openLetter()">💙</div>
+
+<div class="letter" id="letter">
+    <h2>Hi, po:)</h2>
+    <p id="text"></p>
+</div>
+
+<script>
+const message = "I made this simple letter for you. Just wanted to let you know nga you've got my attention lately and I find you Kind, beautiful, smart, hilarious, breathtaking, radiant, sweet, stunning, fearless, graceful, loyal, iconic, charming, poetic, soft, warm, magical, unique, deep loving, dreamy, brilliant, dazzling, thoughtful , angelic, majestic, confident, divine, enchanting, unforgettable, peaceful, glowing, caring, witty, artistic, strong, rare, inspiring, wild, mysterious, supportive, golden, adorable, heavenly, vibrant, authentic, classy, joyful, clever, resilient, dazzling, soulful, creative, queenly, amazing, gentle, noble, sincere, stylish, mesmerizing, playful, hopeful, expressive, passionate, luminous, sparkly, elegant, compassionate, real, wholesome, unstoppable, miraculous, lovely, pure, fierce-hearted, unbelievable, fantastic, celestial, sunshine, smart, courageous, mesmerizing, phenomenal, delicate, ineffable, aaaaand cutiiiee(like super HAHAHAHHAH). And other than that, yes I like you, ALLOOTTTT! I honestly don't know a lot about you, but i'll always love the idea of knowing you more, see where things go. No pressure, no expectations. Just asking for a chance to win your heart with my intentions. may you also repect my favor saimo nga unta dili nmo ni iingon ky bisan kinsa keep it us lang sa. Sincerely yours, Ssef!";
+
+let i = 0;
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 35);
+    }
+}
+
+function openLetter() {
+    document.querySelector(".heart").style.display = "none";
+    document.getElementById("letter").classList.add("open");
+    typeWriter();
+}
+
+/* FLOATING DOTS */
+for (let i = 0; i < 15; i++) {
+    let dot = document.createElement("div");
+    dot.classList.add("dot");
+
+    dot.style.left = Math.random() * 100 + "vw";
+    dot.style.animationDuration = (8 + Math.random() * 5) + "s";
+
+    document.body.appendChild(dot);
+}
+</script>
+
+</body>
+</html>
